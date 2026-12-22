@@ -506,6 +506,7 @@ p.pwa { padding-top: 16px; }
 .hearing.ask span { margin-right: auto; }
 .hearing.ask .btn { min-height: 44px; min-width: 60px; padding: 0 14px; font-size: 17px; font-variant-numeric: tabular-nums; }
 .hearing.bad { white-space: normal; }
+.hearing-copy { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: 6px 2px; }
 /* spraaktest */
 .voice-now { justify-content: center; text-align: center; }
 .voice-card { font-weight: 500; font-size: clamp(56px, 20vw, 104px); line-height: 1; letter-spacing: -.04em; }
@@ -524,5 +525,8 @@ p.pwa { padding-top: 16px; }
 .cam-choice .btn { padding: 0 6px; }
 .cam-links { display: flex; justify-content: space-between; }
 /* cameratest */
+.board-panel .pad { flex: none; min-height: 0; }
+.board-panel .pad .grid20, .board-panel .pad .row4 { flex: none; height: auto; }
+.board-panel .pad .row4 { grid-template-columns: repeat(3, 1fr); }
 .cam-says { text-align: center; font-weight: 500; font-size: 56px; line-height: 1.1; }
 .steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
