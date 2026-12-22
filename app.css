@@ -468,3 +468,27 @@ select { -webkit-appearance: none; appearance: none; }
 .backup-actions + .hint { margin-top: 10px; }
 .tile.pwa strong { color: var(--accent); }
 p.pwa { padding-top: 16px; }
+
+/* uitslag: de hele tabel meescrollen in plaats van platdrukken, en smal genoeg voor twee spelers op 320 px */
+.dialog .table-wrap { flex: none; }
+@media (max-width: 385px) {
+  .dialog table.stats { font-size: 13px; }
+  .dialog table.stats th, .dialog table.stats td { padding: 8px 4px; }
+  .dialog table.stats th:first-child { white-space: normal; padding-left: 0; }
+  .dialog table.stats thead th { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
+}
+/* telefoon op zijn kant: stand links, invoer rechts, zodat "0" en "OK" zonder scrollen te raken zijn */
+@media (orientation: landscape) and (max-height: 500px) {
+  #app:has(.screen.match) { max-width: 900px; }
+  .screen.match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto minmax(0, 1fr); }
+  .screen.match > .bar { grid-area: 1 / 1; }
+  .screen.match > .players { grid-area: 2 / 1; }
+  .screen.match > .advice { grid-area: 3 / 1; }
+  .screen.match > .hearing { grid-area: 4 / 1; }
+  .screen.match > .tabs { grid-area: 1 / 2; border-top: 0; align-items: center; }
+  .screen.match > .input { grid-area: 2 / 2 / 6 / 3; }
+  .screen.match .keys { min-height: 160px; }
+  .screen.match .keys button { min-height: 40px; font-size: 22px; }
+  .screen.match .keys .key-ok { margin: 2px 4px; font-size: 16px; }
+  .dialog table.stats th, .dialog table.stats td { padding-top: 6px; padding-bottom: 6px; }
+}
