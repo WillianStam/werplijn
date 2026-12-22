@@ -346,6 +346,9 @@ table.stats tr.me th, table.stats tr.me td { color: var(--accent); }
 .cam svg { cursor: crosshair; }
 .cam-wire { fill: none; stroke: var(--accent); stroke-width: 1.2; vector-effect: non-scaling-stroke; opacity: .8; }
 .cam-point { fill: var(--accent); }
+.cam-number { position: absolute; transform: translate(-50%, -50%); font-size: 11px; font-weight: 600; line-height: 1; padding: 2px 4px; border-radius: 6px; background: rgb(0 0 0 / .6); color: #fff; pointer-events: none; }
+.cam-number.top { background: var(--accent); color: #000; font-size: 13px; }
+.cam-state { text-align: center; font-weight: 500; font-size: 20px; }
 .cam-hit { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
 
 /* micro feedback */

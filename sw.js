@@ -1,5 +1,5 @@
 // Zorgt dat de app zonder internet opent. Het bouwscript vult versie en bestanden in.
-const VERSION = '0306a1d6dbe8';
+const VERSION = '66b04ede811f';
 const FILES = ["./","app.css","app.js","manifest.webmanifest","icons/apple-touch-icon.png","icons/favicon.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png"];
 const PREFIX = `werplijn|${self.registration.scope}|`;
 const CACHE = PREFIX + VERSION;
