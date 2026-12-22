@@ -497,3 +497,29 @@ p.pwa { padding-top: 16px; }
 .bar:not(.game) { margin-top: 4px; }
 @media (max-height: 600px) { body { --top: 10px; } }
 @media (orientation: landscape) and (max-height: 500px) { body { --top: 6px; } .bar:not(.game) { margin-top: 0; } }
+
+/* vraag van de microfoon bij twijfel */
+.hearing.ask { display: flex; align-items: center; gap: 8px; overflow: visible; color: var(--ink); }
+.hearing.ask span { margin-right: auto; }
+.hearing.ask .btn { min-height: 44px; min-width: 60px; padding: 0 14px; font-size: 17px; font-variant-numeric: tabular-nums; }
+.hearing.bad { white-space: normal; }
+/* spraaktest */
+.voice-now { justify-content: center; text-align: center; }
+.voice-card { font-weight: 500; font-size: clamp(56px, 20vw, 104px); line-height: 1; letter-spacing: -.04em; }
+.voice-rows { list-style: none; margin: 0; padding: 0; }
+.voice-rows li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.voice-rows b { font-weight: 500; }
+.voice-rows em { display: block; font-style: normal; color: var(--muted); }
+.voice-rows .fout span, .voice-rows .stil span { color: var(--bad); }
+.voice-rows .fout em, .voice-rows .stil em { color: var(--muted); }
+/* voorstellen van de camera */
+.cam-seen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cam-seen button { min-height: 56px; border-radius: 16px; background: var(--raise); font-size: 24px; font-weight: 500; }
+.cam-seen button.on { background: var(--ink); color: var(--bg); }
+.cam-seen button.doubt:not(.on) { color: var(--bad); }
+.cam-choice { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.cam-choice .btn { padding: 0 6px; }
+.cam-links { display: flex; justify-content: space-between; }
+/* cameratest */
+.cam-says { text-align: center; font-weight: 500; font-size: 56px; line-height: 1.1; }
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
