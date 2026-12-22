@@ -16,7 +16,7 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overscroll-behavior: none; }
+body { --top: 14px; padding: calc(env(safe-area-inset-top, 0px) + var(--top)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overscroll-behavior: none; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
 #app { height: 100%; max-width: 520px; margin: 0 auto; }
 button, input, select { font: inherit; color: inherit; }
@@ -181,7 +181,7 @@ input:focus, select:focus { border-color: var(--muted); outline: none; }
 .heard li.bad b { color: var(--bad); }
 
 /* dialogs */
-.scrim { position: fixed; inset: 0; background: rgba(12, 13, 15, .86); display: grid; place-items: center; padding: 20px; z-index: 10; }
+.scrim { position: fixed; inset: 0; background: rgba(12, 13, 15, .86); display: grid; place-items: center; padding: max(20px, calc(env(safe-area-inset-top, 0px) + 12px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); z-index: 10; }
 .dialog { width: min(100%, 400px); max-height: 100%; overflow-y: auto; background: var(--raise); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
 .dialog.wide { width: min(100%, 480px); }
 .dialog h2 { font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
@@ -388,7 +388,7 @@ button.tapped:not(.primary):not(.key-ok):not(.on) { background: var(--raise); }
 .foot .hint { margin-bottom: 10px; }
 
 /* phone test */
-.link-on { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--accent); z-index: 20; }
+.link-on { position: fixed; inset: env(safe-area-inset-top, 0px) 0 auto 0; height: 2px; background: var(--accent); z-index: 20; }
 .scrim.over { z-index: 30; }
 .tests { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .test-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -492,3 +492,8 @@ p.pwa { padding-top: 16px; }
   .screen.match .keys .key-ok { margin: 2px 4px; font-size: 16px; }
   .dialog table.stats th, .dialog table.stats td { padding-top: 6px; padding-bottom: 6px; }
 }
+
+/* lucht boven de kop: in een geïnstalleerde iPhone-app begint de pagina direct onder de statusbalk en is de veilige zone 0 */
+.bar:not(.game) { margin-top: 4px; }
+@media (max-height: 600px) { body { --top: 10px; } }
+@media (orientation: landscape) and (max-height: 500px) { body { --top: 6px; } .bar:not(.game) { margin-top: 0; } }
